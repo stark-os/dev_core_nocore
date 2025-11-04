@@ -1,0 +1,117 @@
+t0c No-Core Stark libraries
+
+l Even under the core libraries for compiling everything the Stark way.
+
+b
+b
+
+
+
+
+t1 Overview
+
+p These libraries are meant to be \beasy to use\b as much as \
+possible. They are the lowest layer required to build the \ucore\u \
+development tools of Stark OS.
+
+
+
+
+t1 Compatibility
+
+t2 Target
+
+l Here is all the requirement to \buse\b these libraries:
+- Linux based OS
+-
+
+
+t2 Build requirements
+
+l Here is all the requirement to \bbuild\b these libraries:
+- Linux based OS
+-
+- git CLI
+-
+l Paths of the required compilers must be set in \mbld/build\m.
+
+
+
+
+t1 Use
+
+t2 Install
+
+p If you have downloaded the package, you will have to extract it \
+completely to see 3 files: \mnocore.n\m, \mnocore.asm\m, \mcore.fp\m. \
+These are your ready-to-use nocore files so make sure to \
+keep them somewhere appropriate as long as you want to compile or \
+execute stark-related stuff.
+
+p The directory in which you will keep these nocore resources is \
+called a \bLow-Level Interface\b (LLI). You may need to add its \
+location to your compiler(s) configuration so that they can now use \
+it and so, compile freely using this basis.
+
+l No-core libraries are successfully installed then.
+
+
+t2 Usage
+
+p No usage in itself. It acts as a dependency. \
+The way it is going to be used depends on the programs requirering it.
+
+
+t2 Uninstall
+
+p To uninstall, you only have to remove the core LLI directory you \
+made when installing.
+
+l No-core libraries are successfully uninstalled.
+
+
+
+
+t1 Build process
+
+l To build the libraries yourself, simply run:
+" bash
+bld/build <arch>
+"
+l Parameter \march\m must be one of the following:
+- arm
+-
+- arm64
+-
+- x86
+-
+- x86_64
+-
+
+p The resulting files generated are in the \mout/\m directory. \
+You may find more than what is inside the downloadable package file. \
+However, you should not have anything missing.
+
+l Also, these libraries can be built directly under the ready-to-use \
+stark package format (same as downloadable resources):
+" bash
+bld/build-pkg
+"
+l The resulting package is also in the \mout\m directory.
+
+
+
+b
+
+l This is it for these libraries,
+
+l Remember, this is FREE SOFTWARE: Please respect the work done.
+
+l Enjoy !
+
+b
+b
+
+l \iContact: \lhttps://github.com/stark-os\l\l\i
+
+l Let's Code !\arBy I.A.

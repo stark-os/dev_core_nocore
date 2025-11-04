@@ -1,0 +1,92 @@
+#!/bin/bash
+
+
+
+
+# -------- DEFINITIONS --------
+
+#exit on err
+set -e
+
+#current executable directory
+CXD=$(dirname $(readlink -f $0))
+pCXD=$(dirname $CXD)
+
+#dirs
+SRC=$pCXD/src
+OUT=$pCXD/out
+TMP=$OUT/tmp
+
+
+
+
+
+
+# -------- PREPARATIONS --------
+
+#clean
+$CXD/clean
+
+#remove previous blds
+rm --force $OUT/nocore.n $OUT/nocore.asm $OUT/nocore.cfg
+
+#tmp dir
+[[ ! -d $TMP ]] && mkdir --parents $TMP
+
+
+
+
+
+
+# -------- EXECUTION --------
+
+# STEP 1: ARGS
+
+#arch given as 1st param
+if [[ -z $1 ]]; then
+	echo "build: Missing <arch> as 1st argument." >&2
+	exit 1
+fi
+
+#args
+arch=$1
+archType='32'
+archDef=''
+case $arch in
+	'arm'  |'x86'   )                                        ;; #valid arch
+	'arm64'|'x86_64') archType='64'; archDef="#define ARCH64";;
+
+	#invalid
+	*)
+		echo "build: Invalid <arch> given '$arch'." >&2
+		exit 1
+	;;
+esac
+
+
+
+# STEP 2: PREPARE DEPENDENCIES
+
+#build dependencies
+$SRC/syscalls/bld/build  $arch
+$SRC/operators/bld/build $archType
+
+
+
+# STEP 3: SRC-ONLY GATHERING
+
+#gather core src
+cp $SRC/syscalls/out/src/syscalls.asm $OUT/nocore.asm
+cp $SRC/operators/out/src/operators.n $OUT/nocore.n
+
+
+
+# STEP 4: CREATE CUSTOM FINGERPRINT
+
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< GEN MANUALLY SDL FP FOR THE MOMENT
+cat $SRC/syscalls/src/syscalls.asm.cfg.TMP_FOR_LLI_CPL \
+	$SRC/operators/out/src/operators.n.cfg.TMP_FOR_LLI_CPL \
+> $OUT/nocore.cfg.TMP_FOR_LLI_CPL
+cat $SRC/syscalls/src/syscalls.asm.cfg.TMP_FOR_Z_CPL \
+	$SRC/operators/out/src/operators.n.cfg.TMP_FOR_Z_CPL \
+> $OUT/nocore.cfg.TMP_FOR_Z_CPL
