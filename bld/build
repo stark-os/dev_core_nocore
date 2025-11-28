@@ -28,7 +28,7 @@ TMP=$OUT/tmp
 $CXD/clean
 
 #remove previous blds
-rm --force $OUT/nocore.n $OUT/nocore.asm $OUT/nocore.cfg
+rm --force $OUT/ncore.n $OUT/ncore.asm $OUT/ncore.cfg
 
 #tmp dir
 [[ ! -d $TMP ]] && mkdir --parents $TMP
@@ -54,7 +54,7 @@ archType='32'
 archDef=''
 case $arch in
 	'arm'  |'x86'   )                                        ;; #valid arch
-	'arm64'|'x86_64') archType='64'; archDef="#define ARCH64";;
+	'arm64'|'x86-64') archType='64'; archDef="#define ARCH64";;
 
 	#invalid
 	*)
@@ -75,18 +75,18 @@ $SRC/operators/bld/build $archType
 
 # STEP 3: SRC-ONLY GATHERING
 
-#gather core src
-cp $SRC/syscalls/out/src/syscalls.asm $OUT/nocore.asm
-cp $SRC/operators/out/src/operators.n $OUT/nocore.n
+#gather ncore src
+cp $SRC/syscalls/out/src/syscalls.asm $OUT/ncore.asm
+cp $SRC/operators/out/src/operators.n $OUT/ncore.n
 
 
 
 # STEP 4: CREATE CUSTOM FINGERPRINT
 
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< GEN MANUALLY SDL FP FOR THE MOMENT
-cat $SRC/syscalls/src/syscalls.asm.cfg.TMP_FOR_LLI_CPL \
-	$SRC/operators/out/src/operators.n.cfg.TMP_FOR_LLI_CPL \
-> $OUT/nocore.cfg.TMP_FOR_LLI_CPL
-cat $SRC/syscalls/src/syscalls.asm.cfg.TMP_FOR_Z_CPL \
-	$SRC/operators/out/src/operators.n.cfg.TMP_FOR_Z_CPL \
-> $OUT/nocore.cfg.TMP_FOR_Z_CPL
+cat $SRC/syscalls/src/syscalls.asm.cfg.TMP_C \
+	$SRC/operators/out/src/operators.n.cfg.TMP_C \
+> $OUT/ncore.cfg.TMP_C
+cat $SRC/syscalls/src/syscalls.asm.cfg \
+	$SRC/operators/out/src/operators.n.cfg \
+> $OUT/ncore.cfg
