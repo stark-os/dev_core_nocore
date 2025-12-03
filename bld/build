@@ -28,7 +28,7 @@ TMP=$OUT/tmp
 $CXD/clean
 
 #remove previous blds
-rm --force $OUT/ncore.n $OUT/ncore.asm $OUT/ncore.cfg
+rm --force $OUT/ncore.c $OUT/ncore.asm $OUT/ncore.cfg
 
 #tmp dir
 [[ ! -d $TMP ]] && mkdir --parents $TMP
@@ -73,20 +73,14 @@ $SRC/operators/bld/build $archType
 
 
 
-# STEP 3: SRC-ONLY GATHERING
+# STEP 3: GATHERING
 
-#gather ncore src
-cp $SRC/syscalls/out/src/syscalls.asm $OUT/ncore.asm
-cp $SRC/operators/out/src/operators.n $OUT/ncore.n
+#asm src
+cat $SRC/syscalls/out/src/syscalls.asm \
+    $SRC/operators/out/src/operators.asm \
+>> $OUT/ncore.asm
 
-
-
-# STEP 4: CREATE CUSTOM FINGERPRINT
-
-# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< GEN MANUALLY SDL FP FOR THE MOMENT
-cat $SRC/syscalls/src/syscalls.asm.cfg.TMP_C \
-	$SRC/operators/out/src/operators.n.cfg.TMP_C \
-> $OUT/ncore.cfg.TMP_C
-cat $SRC/syscalls/src/syscalls.asm.cfg \
-	$SRC/operators/out/src/operators.n.cfg \
-> $OUT/ncore.cfg
+#fp
+cat $SRC/syscalls/out/src/syscalls.asm.cfg \
+    $SRC/operators/out/src/operators.asm.cfg \
+> $OUT/ncore.asm.cfg
